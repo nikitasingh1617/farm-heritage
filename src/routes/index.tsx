@@ -75,24 +75,24 @@ function Hero() {
 
       <motion.div
         style={{ opacity: fade }}
-        className="relative flex h-full flex-col justify-end pb-16 pt-28 md:pb-24 md:pt-24"
+        className="relative flex h-full flex-col justify-end pb-10 pt-28 sm:pb-16 md:pb-24 md:pt-24"
       >
         <Container>
           <SectionLabel className="text-ivory/70">{company.location}</SectionLabel>
           <RevealText
             as="h1"
             text="Farmers of the Bhima valley, selling together."
-            className="display-hero mt-6 max-w-full text-ivory sm:mt-8 sm:max-w-[15ch]"
+            className="mt-3 max-w-full text-[2.5rem] leading-[0.95] text-ivory sm:mt-8 sm:max-w-[15ch] sm:display-hero"
           />
-          <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="mt-6 flex flex-col gap-4 sm:mt-10 sm:gap-8 md:flex-row md:items-end md:justify-between">
             <Reveal delay={0.4}>
-              <p className="max-w-md text-[0.98rem] leading-relaxed text-ivory/80">
+              <p className="max-w-md text-sm leading-relaxed text-ivory/80 sm:text-[0.98rem]">
                 Farm Heritage Producer Company Limited pools the harvest of 266 farmer
                 shareholders across 15 villages of Pandharpur taluka — grading, packing and
                 despatching it to markets that pay what the crop is worth.
               </p>
             </Reveal>
-            <Reveal delay={0.55} className="flex flex-wrap gap-4">
+            <Reveal delay={0.55} className="flex flex-wrap gap-3 sm:gap-4">
               <CTA to="/produce">What we grow</CTA>
               <CTA
                 to="/contact"

@@ -29,14 +29,20 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        scrolled
-          ? "border-b border-forest/12 bg-ivory/80 backdrop-blur-xl"
-          : "border-b border-transparent",
-      )}
-    >
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* Background layer only — kept off the <header> itself because a
+          backdrop-filter on an ancestor creates a new containing block for
+          `position: fixed` descendants. With it here, the mobile menu below
+          (which is `fixed inset-0`) would only cover the true viewport while
+          this was blur-free, i.e. only at the very top of the page. */}
+      <div
+        aria-hidden
+        className={cn(
+          "absolute inset-0 -z-10 border-b transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          scrolled ? "border-forest/12 bg-ivory/80 backdrop-blur-xl" : "border-transparent",
+        )}
+      />
+
       <div className="container-edge flex items-center justify-between py-4">
         <Link to="/" className="flex items-center gap-3" aria-label="Farm Heritage home">
           <Logo
